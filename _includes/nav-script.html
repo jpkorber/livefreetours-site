@@ -1,4 +1,5 @@
 <script>
+// Mobile nav
 const burger = document.getElementById('navBurger');
 const overlay = document.getElementById('navMobileOverlay');
 if (burger && overlay) {
@@ -11,6 +12,30 @@ if (burger && overlay) {
       burger.classList.remove('open');
       overlay.classList.remove('open');
     });
+  });
+}
+// FAQ accordion
+document.querySelectorAll('.faq-q, .faq-list .faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    item.closest('.faq-wrap, .faq-list, .info-section')
+      ?.querySelectorAll('.faq-item.open')
+      .forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+// Contact form success state
+const contactForm = document.getElementById('contactForm');
+const successState = document.getElementById('successState');
+const formContainer = document.getElementById('formContainer');
+if (contactForm && successState) {
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = new FormData(contactForm);
+    fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(data).toString() })
+      .then(() => { formContainer.style.display = 'none'; successState.classList.add('visible'); })
+      .catch(() => contactForm.submit());
   });
 }
 </script>
