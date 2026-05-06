@@ -1,0 +1,206 @@
+---
+pagination:
+  data: trips
+  size: 1
+  alias: trip
+permalink: "trips/{{ trip.slug }}/index.html"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% set title = trip.name %}
+{% include "head.html" %}
+<style>
+  .trip-hero-bg {
+    background-image: url('{{ trip.hero_image }}');
+  }
+  {% if trip.hero_em_color %}
+  .trip-hero h1 em { color: {{ trip.hero_em_color }}; }
+  {% endif %}
+</style>
+</head>
+<body>
+
+{% include "nav.html" %}
+
+<!-- HERO -->
+<section class="trip-hero">
+  <div class="trip-hero-bg"></div>
+  <div class="trip-hero-content">
+    <div class="trip-eyebrow">
+      {% if trip.pass_type %}<span class="eyebrow-tag tag-ikon">🎫 {{ trip.pass_type }}</span>{% endif %}
+      <span class="eyebrow-tag tag-italy">{{ trip.destination }}</span>
+      <span class="eyebrow-tag tag-date">📅 {{ trip.dates }}</span>
+    </div>
+    <h1>{{ trip.name | upper }}<em>.</em></h1>
+    <p class="trip-hero-sub">{{ trip.description }}</p>
+    <div class="trip-hero-stats">
+      <div>
+        <div class="h-stat-val">{{ trip.duration }}</div>
+        <div class="h-stat-label">Duration</div>
+      </div>
+      <div>
+        <div class="h-stat-val">{{ trip.group_size }}</div>
+        <div class="h-stat-label">Group size</div>
+      </div>
+      <div>
+        <div class="h-stat-val">{{ trip.ski_days }}<span>d</span></div>
+        <div class="h-stat-label">Ski days</div>
+      </div>
+      <div>
+        <div class="h-stat-val">{{ trip.departure }}</div>
+        <div class="h-stat-label">Departure</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      {% if trip.status == "open" or trip.status == "almost_full" %}
+        <a href="/api/create-checkout?trip={{ trip.slug }}" class="btn-book">Book Now — ${{ trip.price }} {{ trip.price_label }}</a>
+      {% else %}
+        <span class="btn-book btn-book--closed">Coming Soon</span>
+      {% endif %}
+      <a href="/contact/" class="btn-ghost">Ask a Question</a>
+    </div>
+  </div>
+</section>
+
+{% if trip.pass_type %}
+<div class="ikon-banner">
+  <div class="ikon-banner-icon">🎫</div>
+  <p><strong>{{ trip.pass_type }}</strong> mountain — your pass covers lift access. Check <a href="https://www.ikonpass.com" target="_blank" rel="noopener" style="color:var(--gold)">ikonpass.com</a> or <a href="https://www.epicpass.com" target="_blank" rel="noopener" style="color:var(--gold)">epicpass.com</a> for days, blackout dates, and pass types.</p>
+</div>
+{% endif %}
+
+<div class="page-body">
+  <main class="page-main">
+
+    <section class="about-section" id="about">
+      <div class="sec-label">The Destination</div>
+      <h2>{{ trip.name | upper }}</h2>
+      <div class="about-text">
+        <p>{{ trip.description }}</p>
+      </div>
+    </section>
+
+    <div class="photo-strip">
+      <div class="strip-photo" style="background-image:url('{{ trip.photo_1 }}')"></div>
+      <div class="strip-photo" style="background-image:url('{{ trip.photo_2 }}')"></div>
+      <div class="strip-photo" style="background-image:url('{{ trip.photo_3 }}')"></div>
+    </div>
+
+    <section class="inclusions-section" id="inclusions">
+      <div class="sec-label">What's Covered</div>
+      <h2>WHAT'S INCLUDED</h2>
+      <div class="inc-grid">
+        <div class="inc-item not-included">
+          <div class="inc-icon">✈️</div>
+          <div><h4>International Flights (not included)</h4><p>Return flights from Salt Lake City. We book as a group for best pricing.</p></div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-icon">🏡</div>
+          <div><h4>Steps from the lifts</h4><p>Accommodation walk-to-lifts at the resort.</p></div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-icon">🚐</div>
+          <div><h4>All Transfers</h4><p>Airport pickups, drop-offs, and transport to every resort on the itinerary.</p></div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-icon">🥐</div>
+          <div><h4>All Breakfasts</h4><p>Every morning at the chalet. Proper fuel before you hit the mountain.</p></div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-icon">🍽️</div>
+          <div><h4>3 Group Dinners</h4><p>Welcome dinner, mid-trip group dinner, and the farewell send-off.</p></div>
+        </div>
+        <div class="inc-item">
+          <div class="inc-icon">🧭</div>
+          <div><h4>Trip Director</h4><p>A dedicated Trip Director handles all logistics — accommodation, transfers, schedules, and any issues that come up.</p></div>
+        </div>
+        <div class="inc-item not-included">
+          <div class="inc-icon">🎫</div>
+          <div><h4>Lift Passes (not included)</h4><p>{% if trip.pass_type %}{{ trip.pass_type }} recommended.{% else %}Lift passes purchased separately.{% endif %} Ask us for options.</p></div>
+        </div>
+        <div class="inc-item not-included">
+          <div class="inc-icon">🛡️</div>
+          <div><h4>Travel Insurance (not included)</h4><p>Strongly recommended. Purchase before departure.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="community-section">
+      <div class="sec-label">The Group</div>
+      <h3>SMALL GROUP. REAL SKIING.</h3>
+      <p style="font-size:.85rem;color:var(--mid);line-height:1.8;margin-bottom:1.2rem;">Up to {{ trip.group_size }} guests, steps from the lifts. Communal breakfast every morning, group dinners on key nights. One of our trip directors is on every trip to handle logistics — you just ski.</p>
+      <div class="community-pills">
+        <span class="comm-pill">📍 Departs {{ trip.departure }} together</span>
+        <span class="comm-pill">🏡 Walk to the lifts</span>
+        <span class="comm-pill">☕ Breakfast daily</span>
+        <span class="comm-pill">🍽 3 group dinners</span>
+        <span class="comm-pill">👥 Up to {{ trip.group_size }} guests</span>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="calc-sidebar">
+    <div class="calc-header">
+      <div style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:.3rem;">From per person</div>
+      {% if trip.price > 0 %}
+      <div style="font-family:'Oswald',sans-serif;font-size:3.2rem;line-height:1;letter-spacing:.02em;color:#fff;">${{ trip.price }}</div>
+      {% else %}
+      <div style="font-family:'Oswald',sans-serif;font-size:1.6rem;line-height:1;letter-spacing:.02em;color:rgba(255,255,255,.7);">Pricing Soon</div>
+      {% endif %}
+      <div style="font-size:.7rem;color:rgba(255,255,255,.45);margin-top:.3rem;margin-bottom:.9rem;">{{ trip.price_label }}</div>
+      <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.5rem;line-height:1.6;">Excl. flights — quoted separately</div>
+    </div>
+    <div class="calc-body">
+      <div class="sb-section">
+        <div class="sb-section-label">Trip Details</div>
+        <div class="sb-fact"><span>📅</span><div><strong>Dates</strong><span>{{ trip.dates }}</span></div></div>
+        <div class="sb-fact"><span>⏱</span><div><strong>Duration</strong><span>{{ trip.duration }}</span></div></div>
+        <div class="sb-fact"><span>👥</span><div><strong>Group size</strong><span>Up to {{ trip.group_size }}</span></div></div>
+        <div class="sb-fact"><span>✈️</span><div><strong>Departs</strong><span>{{ trip.departure }}</span></div></div>
+        <div class="sb-fact"><span>🎿</span><div><strong>Ski days</strong><span>{{ trip.ski_days }} days on snow</span></div></div>
+        <div class="sb-fact"><span>🌍</span><div><strong>Destination</strong><span>{{ trip.destination }}</span></div></div>
+        {% if trip.pass_type %}
+        <div class="sb-fact"><span>🎫</span><div><strong>{{ trip.pass_type }}</strong><span>Mountain included</span></div></div>
+        {% endif %}
+      </div>
+      <div class="calc-divider"></div>
+      <div class="sb-section">
+        <div class="sb-section-label">Included in price</div>
+        <div class="sb-include">✓ Accommodation steps from lifts</div>
+        <div class="sb-include">✓ All transfers</div>
+        <div class="sb-include">✓ All breakfasts</div>
+        <div class="sb-include">✓ 3 group dinners</div>
+        <div class="sb-include">✓ Trip Director</div>
+        <div class="sb-exclude">— Flights (quoted separately)</div>
+        {% if trip.pass_type %}
+        <div class="sb-exclude">— {{ trip.pass_type }} (buy at ikonpass.com or epicpass.com)</div>
+        {% else %}
+        <div class="sb-exclude">— Lift passes (we can arrange)</div>
+        {% endif %}
+        <div class="sb-exclude">— Travel insurance (recommended)</div>
+      </div>
+      <div class="calc-divider"></div>
+      {% if trip.status == "open" or trip.status == "almost_full" %}
+        <a href="/api/create-checkout?trip={{ trip.slug }}" class="calc-book-btn">↗ Book This Trip</a>
+      {% else %}
+        <a href="/contact/" class="calc-book-btn" style="background:var(--navy);border:1px solid rgba(255,255,255,.15);">Register Interest →</a>
+      {% endif %}
+      <p class="calc-disclaimer">Flights quoted separately and priced as a group. Final pricing confirmed on booking.</p>
+    </div>
+  </aside>
+</div>
+
+{% if trip.pass_type %}
+<div style="background:#08131a;border-top:1px solid rgba(255,255,255,.06);padding:1.5rem 4rem;">
+  <p style="font-size:.72rem;color:rgba(255,255,255,.35);line-height:1.8;max-width:900px;margin:0 auto;text-align:center;">
+    <strong style="color:rgba(255,255,255,.5);">{{ trip.pass_type }} Disclaimer:</strong> {{ trip.pass_type }} is a trademark of its respective owner. Live Free Tours is not affiliated with, endorsed by, or partnered with the pass program. Pass benefits, resort access, blackout dates, and pass terms are subject to change. Guests are responsible for purchasing and managing their own pass. Trip prices do not include lift passes.
+  </p>
+</div>
+{% endif %}
+
+{% include "footer.html" %}
+{% include "nav-script.html" %}
+</body>
+</html>

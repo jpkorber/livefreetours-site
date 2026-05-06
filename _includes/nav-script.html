@@ -1,0 +1,16 @@
+<script>
+const burger = document.getElementById('navBurger');
+const overlay = document.getElementById('navMobileOverlay');
+if (burger && overlay) {
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+  });
+}
+</script>

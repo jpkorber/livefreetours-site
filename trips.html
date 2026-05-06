@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% set title = "Our Trips" %}
+{% include "head.html" %}
+</head>
+<body>
+
+{% include "nav.html" %}
+
+<div class="page-header">
+  <div class="page-eyebrow">Departing Salt Lake City · Ikon Pass &amp; Epic Pass Destinations</div>
+  <h1>ALL TRIPS</h1>
+  <p>Small groups. World-class mountains. From Salt Lake City. Myoko and Niseko are open for Winter 26/27 — more destinations coming for Winter 2027/28.</p>
+</div>
+
+<div class="filter-bar">
+  <button class="ftab active" data-filter="all">All Trips</button>
+  <button class="ftab ftab-now" data-filter="open">⚡ Open Now</button>
+  <button class="ftab" data-filter="japan">🇯🇵 Japan</button>
+  <button class="ftab" data-filter="europe">🏔 Europe</button>
+  <button class="ftab" data-filter="americas">🌎 Americas</button>
+</div>
+
+<div class="trips-wrap">
+  {% for trip in trips %}
+  <div class="trip-card reveal {% if trip.status == 'closed' %}trip-2028{% endif %}" data-region="{{ trip.region | lower }}" data-status="{{ trip.status }}">
+    <div class="tc-photos" data-idx="0">
+      <div class="tcp-slide active" style="background-image:url('{{ trip.photo_1 }}')"></div>
+      <div class="tcp-slide" style="background-image:url('{{ trip.photo_2 }}')"></div>
+      <div class="tcp-slide" style="background-image:url('{{ trip.photo_3 }}')"></div>
+      <div class="trip-date-badge">{{ trip.dates }}</div>
+      <div class="tcp-arrows">
+        <button class="tcp-arr tcp-prev">‹</button>
+        <button class="tcp-arr tcp-next">›</button>
+      </div>
+      <div class="tcp-dots">
+        <button class="tcp-dot active"></button>
+        <button class="tcp-dot"></button>
+        <button class="tcp-dot"></button>
+      </div>
+    </div>
+    <div class="tc-content">
+      <div class="tc-top">
+        <div class="tc-flag-label">{{ trip.destination }}</div>
+        {% if trip.pass_type %}
+        <div class="pass-tag pass-tag-ikon">🎫 {{ trip.pass_type }}</div>
+        {% endif %}
+        {% if trip.status == "open" %}
+        <div class="spots-left">⚡ Open Now</div>
+        {% elif trip.status == "almost_full" %}
+        <div class="spots-left">⚡ Almost Full</div>
+        {% endif %}
+      </div>
+      <h2>{{ trip.name }}</h2>
+      <p class="trip-desc">{{ trip.description }}</p>
+      <div class="trip-stats">
+        <div class="trip-stat">
+          <div class="trip-stat-val">{{ trip.duration }}</div>
+          <div class="trip-stat-label">Duration</div>
+        </div>
+        <div class="trip-stat">
+          <div class="trip-stat-val">{{ trip.group_size }}</div>
+          <div class="trip-stat-label">Group size</div>
+        </div>
+        <div class="trip-stat">
+          <div class="trip-stat-val">{{ trip.ski_days }}<span>d</span></div>
+          <div class="trip-stat-label">Ski days</div>
+        </div>
+      </div>
+      <div class="tc-price">
+        <div class="tc-price-from">Per person</div>
+        {% if trip.price > 0 %}
+        <div class="tc-price-val">${{ trip.price }}</div>
+        {% else %}
+        <div class="tc-price-val" style="font-size:1.4rem;color:rgba(237,239,235,.5);">Coming Soon</div>
+        {% endif %}
+        <div class="tc-price-note">Excl. flights</div>
+      </div>
+      <div class="tc-actions">
+        <a href="/trips/{{ trip.slug }}/" class="btn-book">View Trip →</a>
+        <a href="/contact/" class="btn-details">Ask a Question</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% include "footer.html" %}
+
+<script>
+// Photo carousel
+document.querySelectorAll('.tc-photos').forEach(function(photos) {
+  var slides = photos.querySelectorAll('.tcp-slide');
+  var dots = photos.querySelectorAll('.tcp-dot');
+  var idx = 0;
+  function show(n) {
+    slides[idx].classList.remove('active');
+    dots[idx].classList.remove('active');
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add('active');
+    dots[idx].classList.add('active');
+  }
+  var prev = photos.querySelector('.tcp-prev');
+  var next = photos.querySelector('.tcp-next');
+  if (prev) prev.addEventListener('click', function() { show(idx - 1); });
+  if (next) next.addEventListener('click', function() { show(idx + 1); });
+  dots.forEach(function(dot, i) { dot.addEventListener('click', function() { show(i); }); });
+});
+
+// Filter tabs
+var tabs = document.querySelectorAll('.ftab');
+var cards = document.querySelectorAll('.trip-card');
+tabs.forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    tabs.forEach(function(t) { t.classList.remove('active'); });
+    tab.classList.add('active');
+    var filter = tab.dataset.filter;
+    cards.forEach(function(card) {
+      var region = card.dataset.region || '';
+      var status = card.dataset.status || '';
+      if (filter === 'all') {
+        card.style.display = '';
+      } else if (filter === 'open') {
+        card.style.display = (status === 'open' || status === 'almost_full') ? '' : 'none';
+      } else if (filter === 'japan') {
+        card.style.display = region.includes('japan') ? '' : 'none';
+      } else if (filter === 'europe') {
+        card.style.display = region.includes('europe') ? '' : 'none';
+      } else if (filter === 'americas') {
+        card.style.display = (region.includes('america') || region.includes('south america') || region.includes('north america')) ? '' : 'none';
+      } else {
+        card.style.display = '';
+      }
+    });
+  });
+});
+
+// Reveal on scroll
+var reveals = document.querySelectorAll('.reveal');
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+reveals.forEach(function(r) { observer.observe(r); });
+</script>
+
+{% include "nav-script.html" %}
+</body>
+</html>

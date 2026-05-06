@@ -1,0 +1,7 @@
+[build]
+  command = "npm install && npx @11ty/eleventy"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "zisi"
