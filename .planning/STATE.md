@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-05)
 
 **Core value:** A visitor can browse trips, pay in full via Stripe, and immediately receive a confirmation email — all without Jayden touching anything manually.
-**Current focus:** Phase 1 — Build System & Deployment
+**Current focus:** Phase 2 — Decap CMS
 
 ## Current Position
 
-Phase: 1 of 5 (Build System & Deployment)
-Plan: 0 of 6 in current phase
+Phase: 2 of 5 (Decap CMS)
+Plan: 0 of TBD in current phase
 Status: Ready to execute
-Last activity: 2026-05-05 — Phase 1 plans created (6 plans, 4 waves)
+Last activity: 2026-05-06 — Phase 1 complete (6/6 plans done, site live at livefreetours.com)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░] 20%
 
 ## Performance Metrics
 
